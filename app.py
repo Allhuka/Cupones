@@ -14,8 +14,11 @@ premios = [
     "10% DESCUENTO"
 ]
 
-# Diccionario para controlar si ya usaron el código
 codigos_usados = {}
+
+@app.route("/", methods=["GET"])
+def salud():
+    return "OK", 200
 
 @app.route("/api", methods=["GET"])
 def api():
@@ -29,7 +32,7 @@ def api():
             "code": code,
             "premio": codigos_usados[code],
             "mensaje": "Ya reclamaste tu premio"
-        })
+        }), 200
 
     premio = random.choice(premios)
     codigos_usados[code] = premio
@@ -38,8 +41,8 @@ def api():
         "code": code,
         "premio": premio,
         "mensaje": "¡Felicidades! Raspa y gana"
-    })
-
+    }), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
