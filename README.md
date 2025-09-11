@@ -1,2 +1,2 @@
 # Cupones
-Cupones de descuento Ka,Allu
+Cupones de descuento Allu
