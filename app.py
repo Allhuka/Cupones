@@ -12,10 +12,10 @@ premios = [
     ("60% DESCUENTO", 4),         # ~4%
     ("FIGURA COLECCIONABLE", 5),  # ~5%
     ("50% DESCUENTO", 10),        # ~10%
-    ("40% DESCUENTO", 15),        # ~15%
-    ("30% DESCUENTO", 20),        # ~20%
+    ("40% DESCUENTO", 12),        # ~15%
+    ("30% DESCUENTO", 15),        # ~20%
     ("20% DESCUENTO", 20),        # ~20%
-    ("10% DESCUENTO", 25)         # ~25%
+    ("10% DESCUENTO", 33)         # ~25%
 ]
 
 # Diccionario para registrar qué código ya fue usado
@@ -54,8 +54,9 @@ def api():
     return jsonify({
         "code": code,
         "premio": premio,
-        "mensaje": "¡Felicidades! Raspa y gana"
+        "mensaje": "¡Felicidades! Redime tu premio @ka.allu_"
     }), 200
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
