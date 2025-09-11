@@ -1,20 +1,32 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import random
 
 app = Flask(__name__)
+CORS(app)  # 👈 habilita CORS
 
+# Lista de premios con pesos (probabilidades)
+# (premio, peso) → el peso indica la "frecuencia relativa"
 premios = [
-    "TATUAJE GRATIS",
-    "60% DESCUENTO",
-    "FIGURA COLECCIONABLE",
-    "50% DESCUENTO",
-    "40% DESCUENTO",
-    "30% DESCUENTO",
-    "20% DESCUENTO",
-    "10% DESCUENTO"
+    ("TATUAJE GRATIS", 1),        # ~1%
+    ("60% DESCUENTO", 4),         # ~4%
+    ("FIGURA COLECCIONABLE", 5),  # ~5%
+    ("50% DESCUENTO", 10),        # ~10%
+    ("40% DESCUENTO", 15),        # ~15%
+    ("30% DESCUENTO", 20),        # ~20%
+    ("20% DESCUENTO", 20),        # ~20%
+    ("10% DESCUENTO", 25)         # ~25%
 ]
 
+# Diccionario para registrar qué código ya fue usado
 codigos_usados = {}
+
+# Función para elegir premio con probabilidades
+def elegir_premio():
+    opciones = []
+    for premio, peso in premios:
+        opciones.extend([premio] * peso)
+    return random.choice(opciones)
 
 @app.route("/", methods=["GET"])
 def salud():
@@ -27,6 +39,7 @@ def api():
     if not code:
         return jsonify({"error": "Falta el código QR"}), 400
 
+    # Si el código ya se usó → devolvemos el mismo premio
     if code in codigos_usados:
         return jsonify({
             "code": code,
@@ -34,7 +47,8 @@ def api():
             "mensaje": "Ya reclamaste tu premio"
         }), 200
 
-    premio = random.choice(premios)
+    # Elegir un premio con probabilidades
+    premio = elegir_premio()
     codigos_usados[code] = premio
 
     return jsonify({
@@ -45,4 +59,3 @@ def api():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-
